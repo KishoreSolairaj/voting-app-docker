@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting App</title>
+    <style>
+        /* Page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .heading {
+            text-align: center;
+            color: #343a40;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #fff;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+        button:nth-child(1) {
+            background-color: #ff6b6b; /* red-ish for DOG */
+        }
+
+        button:nth-child(2) {
+            background-color: #1dd1a1; /* green-ish for CAT */
+        }
+
+        /* Optional: add some footer */
+        .footer {
+            margin-top: 60px;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="heading">Select Your Favorite</h1>
+    <div class="buttons">
+        <button onclick="selectedNomine('dog')">DOG</button>
+        <button onclick="selectedNomine('cat')">CAT</button>
+    </div>
+
+
+    <script>
+        function selectedNomine(nomine){
+            console.log("Selected:", nomine);
+            const data = { "nomine": nomine };
+
+            fetch("/votingApp", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log("Vote submitted:", data);
+                return fetch("/result");
+            })
+            .then(res => res.json())
+            .then(voteData => {
+                console.log("Updated votes:", voteData);
+                window.location.href = "/thanks";
+            });
+        }
+    </script>
+</body>
+</html>

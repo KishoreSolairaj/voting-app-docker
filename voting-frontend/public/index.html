@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting Results</title>
+  <style>
+    table { border-collapse: collapse; width: 50%; margin: 20px auto; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Voting Results</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Count</th>
+      </tr>
+    </thead>
+    <tbody id="votes-body">
+      <!-- Data will be inserted here -->
+    </tbody>
+  </table>
+
+  <script>
+    async function fetchVotes() {
+      const response = await fetch('/votes');
+      const data = await response.json();
+      const tbody = document.getElementById('votes-body');
+      tbody.innerHTML = '';
+      data.forEach(vote => {
+        const row = `<tr><td>${vote.item}</td><td>${vote.count}</td></tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    // Refresh every 5 seconds
+    setInterval(fetchVotes, 5000);
+    fetchVotes();
+  </script>
+</body>
+</html>
